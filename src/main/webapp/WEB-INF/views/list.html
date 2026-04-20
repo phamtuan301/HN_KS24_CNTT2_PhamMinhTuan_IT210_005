@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div th:if="${#lists.isEmpty(attractions)}">
+    Chua co dia danh nao!
+</div>
+
+<table>
+    <tr th:each="m : ${attractions}">
+        <td>
+            <img th:src="@{'/uploads/' + ${m.coverImage != null ? m.coverImage : 'avatar-default.png'}}" width="80"/>
+        </td>
+        <td th:text="${m.name}"></td>
+        <td th:text="${m.location}"></td>
+        <td th:text="${m.description}"></td>
+        <td th:text="${m.rating}"></td>
+        <td>
+            <a th:href="@{'/attractions/edit/' + ${m.id}}">Sua</a>
+            <a th:href="@{'/attractions/delete/' + ${m.id}}"
+               onclick="return confirm('Ban chac chan muon xoa?')">Xoa</a>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

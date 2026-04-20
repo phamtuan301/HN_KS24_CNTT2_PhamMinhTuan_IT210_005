@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<form th:action="@{/attractions/add}" th:object="${attraction}" method="post" enctype="multipart/form-data">
+
+    <input th:field="*{name}" placeholder="Ten"/>
+    <p th:errors="*{name}"></p>
+
+    <input th:field="*{location}" placeholder="Đia chi"/>
+    <p th:errors="*{location}"></p>
+
+    <input th:field="*{description}" placeholder="Mo ta"/>
+    <p th:errors="*{description}"></p>
+
+    <input th:field="*{rating}" type="double" placeholder="Danh gia"/>
+    <p th:errors="*{rating}"></p>
+
+    <input type="file" name="coverImage"/>
+
+    <button type="submit">Save</button>
+</form>
+</body>
+</html>

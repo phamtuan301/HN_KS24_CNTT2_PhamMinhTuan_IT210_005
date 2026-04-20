@@ -1,0 +1,56 @@
+plugins {
+    id 'java'
+    id 'war'
+}
+
+group = 'com.project'
+version = '1.0-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+ext {
+    springVersion = '6.1.6'
+    thymeleafVersion = '3.1.2.RELEASE'
+    hibernateValidatorVersion = '8.0.1.Final'
+}
+
+dependencies {
+
+
+    implementation "org.springframework:spring-webmvc:${springVersion}"
+
+
+    implementation "org.thymeleaf:thymeleaf-spring6:${thymeleafVersion}"
+
+    implementation "org.hibernate.validator:hibernate-validator:${hibernateValidatorVersion}"
+    implementation "org.glassfish:jakarta.el:4.0.2"
+
+
+    implementation "commons-fileupload:commons-fileupload:1.5"
+
+
+    compileOnly "jakarta.servlet:jakarta.servlet-api:6.0.0"
+
+
+    implementation "org.slf4j:slf4j-api:2.0.9"
+    runtimeOnly "org.slf4j:slf4j-simple:2.0.9"
+
+
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+}
+
+tasks.withType(Test) {
+    useJUnitPlatform()
+}
+
+war {
+    archiveFileName = 'project-member-management.war'
+}
